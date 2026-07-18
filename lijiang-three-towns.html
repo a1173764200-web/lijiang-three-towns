@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丽江三古镇深度对比 | 旅游顾问指南</title>
+<style>
+:root {
+  --dayan: #c0392b;
+  --shuhe: #2980b9;
+  --baisha: #27ae60;
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --text: #2c2c2c;
+  --text-soft: #555;
+  --border: #e8e0d6;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding: 0;
+}
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  padding: 80px 24px 60px;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(transparent, var(--bg));
+}
+.hero h1 { font-size: 2.6em; font-weight: 700; letter-spacing: 4px; margin-bottom: 12px; }
+.hero p { font-size: 1.1em; color: #c8d6e5; max-width: 640px; margin: 0 auto; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.intro-banner {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 40px 36px;
+  margin: -40px 24px 48px;
+  position: relative;
+  z-index: 1;
+}
+.intro-banner p { font-size: 1.05em; color: var(--text-soft); }
+.intro-banner p + p { margin-top: 14px; }
+.section { margin-bottom: 56px; }
+.section-title {
+  font-size: 1.6em;
+  font-weight: 700;
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title .icon { font-size: 1.1em; }
+.town-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+.town-card {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.town-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+.town-card-header {
+  padding: 24px 24px 18px;
+  color: #fff;
+  position: relative;
+}
+.town-card-header h3 { font-size: 1.35em; letter-spacing: 2px; }
+.town-card-header .sub { font-size: 0.85em; opacity: 0.85; margin-top: 2px; }
+.town-card-body { padding: 20px 24px 24px; }
+.town-card-body p { font-size: 0.93em; color: var(--text-soft); margin-bottom: 10px; }
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: 600;
+  margin: 2px 4px 2px 0;
+}
+.dayan-bg { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+.shuhe-bg { background: linear-gradient(135deg, #3498db, #2980b9); }
+.baisha-bg { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.attr-card {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 28px 28px 24px;
+}
+.attr-card h4 {
+  font-size: 1.1em;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.attr-item {
+  display: flex;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0ebe4;
+}
+.attr-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.attr-label {
+  min-width: 90px;
+  font-weight: 600;
+  font-size: 0.9em;
+  color: var(--text-soft);
+  flex-shrink: 0;
+}
+.attr-values { display: flex; flex-direction: column; gap: 6px; }
+.attr-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9em;
+}
+.attr-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.attr-dot.dayan { background: var(--dayan); }
+.attr-dot.shuhe { background: var(--shuhe); }
+.attr-dot.baisha { background: var(--baisha); }
+.attr-dot-label { font-weight: 600; min-width: 42px; flex-shrink: 0; }
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+th {
+  padding: 16px 18px;
+  text-align: left;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+th:first-child { border-radius: 12px 0 0 0; }
+th:last-child { border-radius: 0 12px 0 0; }
+th.dayan-h { background: var(--dayan); }
+th.shuhe-h { background: var(--shuhe); }
+th.baisha-h { background: var(--baisha); }
+th.dim-h { background: #34495e; }
+td {
+  padding: 13px 18px;
+  border-bottom: 1px solid #f0ebe4;
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+td:first-child {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  background: #f8f5f0;
+}
+.rating {
+  display: inline-flex;
+  gap: 2px;
+}
+.star { color: #f39c12; font-size: 1em; }
+.star.empty { color: #ddd; }
+.verdict {
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+  color: #fff;
+  border-radius: 12px;
+  padding: 40px 36px;
+  margin-top: 16px;
+}
+.verdict h3 { font-size: 1.3em; margin-bottom: 16px; letter-spacing: 1px; }
+.verdict-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.verdict-item { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 20px; }
+.verdict-item h4 { font-size: 1.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.verdict-item p { font-size: 0.92em; opacity: 0.85; line-height: 1.6; }
+.verdict-item .best-for {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.82em;
+  font-weight: 600;
+  background: rgba(255,255,255,0.15);
+}
+
+@media (max-width: 900px) {
+  .town-cards { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .verdict-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.8em; }
+  .hero { padding: 60px 20px 50px; }
+}
+@media (max-width: 600px) {
+  .container { padding: 0 16px; }
+  th, td { padding: 10px 12px; font-size: 0.85em; }
+  .attr-label { min-width: 72px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>丽江三古镇 · 深度对比</h1>
+  <p>大研 · 束河 · 白沙 —— 同一片玉龙雪山脚下，三种截然不同的古镇体验</p>
+</div>
+
+<div class="container">
+
+<div class="intro-banner">
+  <p>丽江的古镇不止一个。大多数人只去过 <strong>大研古城</strong>（也就是常说的"丽江古城"），但就在距离大研几公里到十几公里的地方，还藏着 <strong>束河古镇</strong> 和 <strong>白沙古镇</strong>。它们共享玉龙雪山的背景、纳西族的底色，但在商业化程度、氛围、物价、游客密度、建筑风貌上差异巨大。</p>
+  <p>作为你的旅游顾问，我把三个古镇从 12 个关键维度做了详细对比，帮你找到最适合你的那一个——或者，三个都去，但知道怎么分配时间。</p>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="icon">📋</span> 三镇速览</div>
+  <div class="town-cards">
+    <div class="town-card">
+      <div class="town-card-header dayan-bg">
+        <h3>大研古城</h3>
+        <div class="sub">Dayan Old Town · 丽江古城核心区</div>
+      </div>
+      <div class="town-card-body">
+        <p><strong>地位：</strong>世界文化遗产核心区，丽江的代名词</p>
+        <p><strong>开发程度：</strong>★★★★★ 高度商业化，全国最成熟的古镇景区之一</p>
+        <p><strong>游客密度：</strong>极高，全天候熙攘，夜晚尤甚</p>
+        <p><strong>适合：</strong>第一次来丽江、喜欢热闹、想看"最大最全"的人</p>
+        <p><span class="tag" style="background:#fde8e4;color:#c0392b">经典必到</span> <span class="tag" style="background:#fde8e4;color:#c0392b">人最多</span></p>
+      </div>
+    </div>
+    <div class="town-card">
+      <div class="town-card-header shuhe-bg">
+        <h3>束河古镇</h3>
+        <div class="sub">Shuhe Ancient Town · 茶马古道上的活化石</div>
+      </div>
+      <div class="town-card-body">
+        <p><strong>地位：</strong>世界文化遗产缓冲区，茶马古道重要驿站</p>
+        <p><strong>开发程度：</strong>★★★☆☆ 中度商业化，保留较多原生状态</p>
+        <p><strong>游客密度：</strong>适中，白天游客较多，夜晚安静</p>
+        <p><strong>适合：</strong>想躲开大研的人潮、喜欢拍照、追求性价比住宿的人</p>
+        <p><span class="tag" style="background:#e4f1fd;color:#2980b9">最平衡</span> <span class="tag" style="background:#e4f1fd;color:#2980b9">性价比之选</span></p>
+      </div>
+    </div>
+    <div class="town-card">
+      <div class="town-card-header baisha-bg">
+        <h3>白沙古镇</h3>
+        <div class="sub">Baisha Ancient Town · 纳西古都 · 最原真</div>
+      </div>
+      <div class="town-card-body">
+        <p><strong>地位：</strong>纳西族最早的政治经济文化中心，丽江文化的源头</p>
+        <p><strong>开发程度：</strong>★☆☆☆☆ 轻度开发，保留强烈生活气息</p>
+        <p><strong>游客密度：</strong>低（非节假日），文艺青年和外国背包客偏多</p>
+        <p><strong>适合：</strong>深度文化体验者、想安安静静待几天的人、摄影爱好者</p>
+        <p><span class="tag" style="background:#e4f9ed;color:#27ae60">最原真</span> <span class="tag" style="background:#e4f9ed;color:#27ae60">最安静</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="icon">📊</span> 12 个维度深度对比</div>
+  <div class="grid-2">
+    <div class="attr-card">
+      <h4>🎯 定位与氛围</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values"><div class="attr-row">"丽江古城"本城，超级旅游目的地。热闹、精致、商业全能型，酒吧街是标志性夜生活场景。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values"><div class="attr-row">文艺小镇气质，既有古城风貌又有田园气息。节奏慢，适合放空和闲逛。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values"><div class="attr-row">乡村古镇，纳西族人的生活仍在继续。街上是纳西话、晒太阳的老人、手工作坊。极端原真。</div></div>
+      </div>
+    </div>
+    <div class="attr-card">
+      <h4>📏 规模与步行时间</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values"><div class="attr-row">约 3.8 km²，逛全至少 4-6 小时。路网复杂，容易迷路（也容易迷路得很快乐）。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values"><div class="attr-row">核心区约 1.5 km²，2-3 小时可逛透。紧凑但不局促。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values"><div class="attr-row">主街约 800 米，1-2 小时就能走完。迷你但耐人寻味。</div></div>
+      </div>
+    </div>
+    <div class="attr-card">
+      <h4>👥 游客密度</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values">
+          <div class="attr-row"><span class="attr-dot dayan"></span> 极高 · 旺季水泄不通</div>
+          <div style="font-size:0.83em;color:#888;margin-top:2px;">黄金周、暑期日均 10 万+ 人次</div>
+        </div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values">
+          <div class="attr-row"><span class="attr-dot shuhe"></span> 中等 · 白天较多，夜晚少</div>
+          <div style="font-size:0.83em;color:#888;margin-top:2px;">旅行团下午到访，早晚体验更佳</div>
+        </div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values">
+          <div class="attr-row"><span class="attr-dot baisha"></span> 稀疏 · 非节假日几乎包场</div>
+          <div style="font-size:0.83em;color:#888;margin-top:2px;">周末和节假日会有丽江城内文艺青年涌入</div>
+        </div>
+      </div>
+    </div>
+    <div class="attr-card">
+      <h4>💰 物价水平（住宿/餐饮/购物）</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values"><div class="attr-row">最贵。民宿 300-800+ / 晚，餐厅人均 80-150，纪念品溢价高。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values"><div class="attr-row">中等。同等品质民宿比大研低 30%-50%。餐饮人均 50-90，性价比高。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values"><div class="attr-row">最低。民宿 150-300 / 晚，本地小吃人均 20-40，特色咖啡馆不少。</div></div>
+      </div>
+    </div>
+    <div class="attr-card">
+      <h4>🏠 建筑风貌与街道</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values"><div class="attr-row">精装修纳西风格，石板路平整，水系发达，桥梁众多。但不少是翻新仿古建筑。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values"><div class="attr-row">青石板路较原始，龙泉寺周边古建筑保存良好。老房子比例高，更有"古镇感"。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values"><div class="attr-row">土坯墙、木门、石板路未经修饰。沿街是真实的民居和作坊，几乎没有"景区装修"。</div></div>
+      </div>
+    </div>
+    <div class="attr-card">
+      <h4>🍜 餐饮体验</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values"><div class="attr-row">选择最多，从网红餐厅到路边小吃应有尽有。但口味偏游客化，容易踩坑。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values"><div class="attr-row">本地人开的餐厅比例更高。推荐：杂菜烩、腊排骨、纳西烤鱼。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values"><div class="attr-row">地道但选择少。鸡豆凉粉、纳西粑粑、酥油茶。有几家文艺咖啡馆是亮点。</div></div>
+      </div>
+    </div>
+    <div class="attr-card">
+      <h4>🏨 住宿推荐</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values"><div class="attr-row">种类最全——国际连锁、高端民宿、青旅都有。位置便利但夜生活噪音是个问题。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values"><div class="attr-row">精品民宿最集中的地方，很多带院子和雪山景观房。安静指数高。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values"><div class="attr-row">民宿数量少但多有特色。极简风、设计师民宿居多，部分可远眺雪山。</div></div>
+      </div>
+    </div>
+    <div class="attr-card">
+      <h4>📸 拍照出片指数</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values"><div class="attr-row">★★★★ 机位多但人多，需要起早或找角度。夜景别有风情。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values"><div class="attr-row">★★★★★ 最出片。古镇+田园+雪山构图，人和景的比例恰到好处。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values"><div class="attr-row">★★★★ 人少就是最大优势。雪山背景+土墙街景很有质感，但缺少水景。</div></div>
+      </div>
+    </div>
+    <div class="attr-card">
+      <h4>🎭 文化体验</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values"><div class="attr-row">有纳西古乐演出、木府（必看）、四方街等标志性文化景点，但整体偏商业表演。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values"><div class="attr-row">茶马古道博物馆值得一去。手工艺体验（皮具、扎染）更原生。文化感介于大研和白沙之间。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values"><div class="attr-row">文化浓度最高。白沙壁画（国家级文保）、纳西刺绣、东巴造纸作坊。可与当地人深度交流。</div></div>
+      </div>
+    </div>
+    <div class="attr-card">
+      <h4>🚗 交通便利性</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values"><div class="attr-row">★★★☆☆ 古城内禁止机动车，拖着行李走石板路很痛苦。但外围打车极方便。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values"><div class="attr-row">★★★★☆ 距大研 6 公里，打车 15 分钟，部分客栈靠近路边可接驳。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values"><div class="attr-row">★★★★☆ 距大研 12 公里，打车 25-30 分钟。有公交 6 路可达。</div></div>
+      </div>
+    </div>
+    <div class="attr-card">
+      <h4>🌙 夜生活</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values"><div class="attr-row">★★★★★ 最丰富。酒吧街、民谣吧、夜市、夜景灯光秀，夜夜笙歌到凌晨。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values"><div class="attr-row">★★☆☆☆ 安静为主。少数清吧和小酒馆，晚上 10 点后基本无活动。</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values"><div class="attr-row">★☆☆☆☆ 几乎没有夜生活。天黑后街道静谧，适合在民宿看星星。</div></div>
+      </div>
+    </div>
+    <div class="attr-card">
+      <h4>🎒 适合人群</h4>
+      <div class="attr-item">
+        <span class="attr-label">大研</span>
+        <div class="attr-values"><div class="attr-row">第一次来丽江的人、喜欢热闹和便利的年轻人、家庭游客、夜生活爱好者</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">束河</span>
+        <div class="attr-values"><div class="attr-row">情侣、自由行散客、摄影发烧友、追求性价比的深度旅行者</div></div>
+      </div>
+      <div class="attr-item">
+        <span class="attr-label">白沙</span>
+        <div class="attr-values"><div class="attr-row">文化旅行者、数字游民、独行背包客、文艺青年、想避世休养的人</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="icon">📑</span> 最终总结表格</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="dim-h">对比维度</th>
+          <th class="dayan-h">大研古城</th>
+          <th class="shuhe-h">束河古镇</th>
+          <th class="baisha-h">白沙古镇</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>商业化程度</td>
+          <td><strong>极高</strong> · 全国级商业古镇</td>
+          <td><strong>中等</strong> · 商业与原生平衡</td>
+          <td><strong>低</strong> · 几乎未经商业化改造</td>
+        </tr>
+        <tr>
+          <td>游客密度</td>
+          <td>极高</td>
+          <td>中等</td>
+          <td>低</td>
+        </tr>
+        <tr>
+          <td>住宿价格（参考）</td>
+          <td>300–800+/晚</td>
+          <td>150–500/晚</td>
+          <td>120–300/晚</td>
+        </tr>
+        <tr>
+          <td>餐饮价格（人均）</td>
+          <td>80–150 元</td>
+          <td>50–90 元</td>
+          <td>20–50 元</td>
+        </tr>
+        <tr>
+          <td>建筑原真度</td>
+          <td>⭐⭐⭐ 翻新居多</td>
+          <td>⭐⭐⭐⭐ 保存较好</td>
+          <td>⭐⭐⭐⭐⭐ 最原真</td>
+        </tr>
+        <tr>
+          <td>文化深度</td>
+          <td>⭐⭐⭐ 景点集中，体验偏浅</td>
+          <td>⭐⭐⭐⭐ 有博物馆和手工艺</td>
+          <td>⭐⭐⭐⭐⭐ 活着的纳西文化</td>
+        </tr>
+        <tr>
+          <td>拍照出片</td>
+          <td>⭐⭐⭐⭐ 机位多但人太多</td>
+          <td>⭐⭐⭐⭐⭐ 最佳平衡</td>
+          <td>⭐⭐⭐⭐ 人少质朴素雅</td>
+        </tr>
+        <tr>
+          <td>夜生活</td>
+          <td>⭐⭐⭐⭐⭐ 非常丰富</td>
+          <td>⭐⭐ 安静清吧为主</td>
+          <td>⭐ 几乎没有</td>
+        </tr>
+        <tr>
+          <td>建议游览时长</td>
+          <td>4–6 小时（或住 1 晚体验夜景）</td>
+          <td>2–4 小时（推荐住 1–2 晚）</td>
+          <td>1–2 小时（或住 1 晚深度体验）</td>
+        </tr>
+        <tr>
+          <td>交通（距大研）</td>
+          <td>—</td>
+          <td>打车 15 分钟 / 公交直达</td>
+          <td>打车 25 分钟 / 公交 6 路</td>
+        </tr>
+        <tr>
+          <td>适合人群</td>
+          <td>第一次来者、家庭游客、夜生活爱好者、追求便利者</td>
+          <td>情侣、自由行散客、摄影爱好者、性价比追求者</td>
+          <td>文化旅行者、数字游民、独行背包客、避世休养者</td>
+        </tr>
+        <tr>
+          <td>综合推荐指数</td>
+          <td>⭐⭐⭐⭐（必到景点，但不宜久留）</td>
+          <td>⭐⭐⭐⭐⭐（最推荐住宿的地方）</td>
+          <td>⭐⭐⭐⭐⭐（时间充裕强烈建议一日游）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="icon">💡</span> 旅游顾问的行程建议</div>
+  <div class="verdict">
+    <h3>⏱ 如果你的时间有限</h3>
+    <div class="verdict-grid">
+      <div class="verdict-item">
+        <h4>只有 1 天</h4>
+        <p>上午逛大研古城（木府 → 四方街 → 大水车），下午去束河喝杯咖啡晒太阳，晚上回大研看夜景。三个古镇里选两个，最有效率。</p>
+        <div class="best-for">经典一日游</div>
+      </div>
+      <div class="verdict-item">
+        <h4>有 2–3 天</h4>
+        <p>住束河（性价比最高）。Day 1 花半天大研 + 晚上去酒吧街；Day 2 白沙一日游（壁画+手工作坊+咖啡馆发呆）；Day 3 束河慢慢逛。</p>
+        <div class="best-for">推荐方案</div>
+      </div>
+      <div class="verdict-item">
+        <h4>有 4 天以上</h4>
+        <p>住白沙 2 晚体验真正的慢生活，再搬去束河 2 晚享受便利与舒适。大研作为中转站，顺路逛半天就够了。</p>
+        <div class="best-for">深度体验方案</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:40px 0 48px;color:#999;font-size:0.9em;border-top:1px solid var(--border);margin-top:16px;">
+  ✦ 本指南由旅游顾问系统生成 · 数据截至 2026 年 7 月 · 建议出行前核实实时信息 ✦
+</div>
+
+</div>
+
+</body>
+</html>
